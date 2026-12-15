@@ -54,7 +54,9 @@ It is the server's one settings file: `compose.yaml` takes its port,
 versions and database settings from it, and the containers get every line,
 so nothing else needs editing. (With that file in place, plain
 `docker compose up -d --build` in this folder starts the same three
-containers; §4 of the full guide has the commands that follow.)
+containers. Then `FABLAB_ADMIN_EMAIL` in `.env` makes the admin and
+`FABLAB_DEMO_DATA=true` loads the sample data, with no commands: §4 of the
+full guide.)
 
 It asks two questions:
 

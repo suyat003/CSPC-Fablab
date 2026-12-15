@@ -89,4 +89,28 @@ return [
     */
     'allowed_email_domains' => env('GOOGLE_ALLOWED_DOMAINS', 'my.cspc.edu.ph,gmail.com'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Starting data
+    |--------------------------------------------------------------------------
+    |
+    | Applied each time fablab-app starts (docker/entrypoint.sh runs
+    | `php artisan setup:starting-data` after the migrations), so a server
+    | can be set up from docker/.env alone, with no command typed. Neither
+    | setting ever deletes anything.
+    |
+    | admin_email: this Google account is the admin. It is created if it
+    | isn't there yet, named admin_name ("Admin" when blank), or given the
+    | admin role if it is, say from signing in once as a customer.
+    |
+    | demo_data: true loads the sample products, orders and accounts, the
+    | same as `./fablab.sh install --demo`, into a database with no products
+    | yet. So a restart never loads them twice, and they never mix into a
+    | real catalogue.
+    |
+    */
+    'admin_email' => env('FABLAB_ADMIN_EMAIL'),
+    'admin_name' => env('FABLAB_ADMIN_NAME'),
+    'demo_data' => env('FABLAB_DEMO_DATA', false),
+
 ];

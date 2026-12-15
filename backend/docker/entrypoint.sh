@@ -2,7 +2,8 @@
 # Start-up for fablab-app and fablab-scheduler. Runs as www-data.
 #
 # Before the website or the scheduler starts, it waits for the database,
-# caches the configuration, and (website only) runs any new migrations.
+# caches the configuration, and (website only) runs any new migrations and
+# applies FABLAB_ADMIN_EMAIL and FABLAB_DEMO_DATA from docker/.env.
 # Any other command, such as `php artisan ...` through ./fablab.sh, runs
 # straight away with none of this.
 set -e
@@ -30,6 +31,9 @@ case "$1" in
         prepare
         if [ "${FABLAB_AUTO_MIGRATE:-true}" = "true" ]; then
             php artisan migrate --force --no-ansi
+            # A setting it can't use is reported, and the site starts anyway.
+            php artisan setup:starting-data --no-ansi ||
+                echo "fablab: a FABLAB_ setting above was not applied. The site starts anyway." >&2
         fi
         ;;
     php)
